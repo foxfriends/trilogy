@@ -85,3 +85,6 @@ void denom(trilogy_value* rv, trilogy_value* num);
 
 void pop_count(trilogy_value* rv, trilogy_value* bits);
 void to_bits(trilogy_value* rv, trilogy_value* value);
+
+void to_utf8(trilogy_value* rv, trilogy_value* ch);
+void from_utf8(trilogy_value* rv, trilogy_value* num);

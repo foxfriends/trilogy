@@ -166,6 +166,11 @@ type c {
 
   extern "c" proc denom!(val)
   export denom
+
+  extern "c" proc to_utf8!(val)
+  export to_utf8
+  extern "c" proc from_utf8!(val)
+  export from_utf8
 }
 
 type asm {
@@ -335,6 +340,19 @@ func shift_right_extend lhs rhs = c::shift_right_extend!(lhs, rhs)
 export shift_right_extend
 func shift_right_contract lhs rhs = c::shift_right_contract!(lhs, rhs)
 export shift_right_contract
+
+func to_utf8 ch and typeof 'char = c::to_utf8 ch
+export to_utf8
+func from_utf8 n and typeof 'number if n <= 0xffffffff = c::from_utf8 n
+export from_utf8
+
+test "core to_utf8" {
+  assert to_utf8 'T' == 0x54
+}
+
+test "core from_utf8" {
+  assert from_utf8 0x54 == 'T'
+}
 
 func member_access (arr and typeof 'array) (index and typeof 'number) =
   if index >= 0 && index < length arr then c::member_access!(arr, index) else yield 'mia

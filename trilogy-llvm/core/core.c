@@ -741,3 +741,15 @@ void callable_backtrace(trilogy_value* rv, trilogy_value* val) {
     trilogy_callable_backtrace(rv, callable);
     trilogy_value_destroy(val);
 }
+
+void to_utf8(trilogy_value* rv, trilogy_value* ch) {
+    uint32_t utf8 = trilogy_character_untag(ch);
+    trilogy_number_init_u64(rv, (uint64_t) utf8);
+}
+
+void from_utf8(trilogy_value* rv, trilogy_value* num) {
+    trilogy_number_value* number = trilogy_number_untag(num);
+    uint64_t utf8 = trilogy_number_to_u64(number);
+    if (utf8 > UINT32_MAX) internal_panic("outside UTF-8 range");
+    trilogy_character_init(rv, (uint32_t) utf8);
+}
