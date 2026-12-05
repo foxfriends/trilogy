@@ -1,7 +1,7 @@
 import "trilogy:core" as core
 import "trilogy:iterator" as it
 
-export from, numer, denom, is_natural, is_whole, is_integer, is_real, is_imaginary, is_complex, from_digit, from_hex_digit, abs, re, im, conj, swap, sign, ceil, floor, trunc, from_digits_base, parse_from_hex_digits, parse_from_digits
+export from, numer, denom, is_natural, is_whole, is_integer, is_real, is_imaginary, is_complex, from_digit, from_hex_digit, abs, re, im, conj, swap, sign, ceil, floor, trunc, to_digits_base, from_digits_base, parse_from_hex_digits, parse_from_digits
 
 func from_bits n 0bb = n
 func from_bits n bits if bits.0 = from_bits (n * 2 + 1) (bits <<~ 1)
@@ -192,6 +192,18 @@ test "number parse_from_hex_digits" {
   assert parse_from_hex_digits "ff6600" == 0xff6600
   assert parse_from_hex_digits ['f', 'a', 'b', 'c'] == 0xfabc
   assert parse_from_hex_digits "" == 0
+}
+
+func to_digits_base _ 0 = [0]
+func to_digits_base base n = to_digits_base_ base n
+func to_digits_base_ _ 0 = []
+func to_digits_base_ base n = [..to_digits_base_ base (n // base), n % base]
+
+test "number to_digits_base" {
+  assert to_digits_base 16 0xff6600 == [15, 15, 6, 6, 0, 0]
+  assert to_digits_base 10 12345 == [1, 2, 3, 4, 5]
+  assert to_digits_base 10 0 == [0]
+  assert to_digits_base 8 123 == [1, 7, 3]
 }
 
 func abs n = if n >= 0 then n else -n
