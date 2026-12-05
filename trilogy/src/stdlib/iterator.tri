@@ -1,4 +1,6 @@
 import "trilogy:array" as array use collect
+import "trilogy:core" use length
+import "trilogy:debug" use dbg
 
 export run, of, forever, repeat, take, range, range_step, rangex, rangex_step, filter, map, flat_map, scan, fold, reduce, sum, count, from, any, all, enumerate, find, choose, for_each, chunks
 
@@ -8,22 +10,30 @@ func from arr and typeof 'array = do() { for item in arr { yield 'next(item) } }
 func from set and typeof 'set = do() { for item in set { yield 'next(item) } }
 func from record and typeof 'record = do() { for item in record { yield 'next(item) } }
 func from string and typeof 'string = do() { for item in string { yield 'next(item) } }
+func from mut bits and typeof 'bits = do() {
+  while bits != 0bb {
+    yield 'next(((bits & 0bb1) ~>> length bits - 1) == 0bb1)
+    bits <<~= 1
+  }
+}
 
 test "iterator from" {
   assert collect <| from [1, 2, 3] == [1, 2, 3]
 
   let kvs = collect <| from {|'a => 'b, 'c => 'd|}
-  assert array::length kvs == 2
+  assert length kvs == 2
   assert is 'a:'b in kvs
   assert is 'c:'d in kvs
 
   let arr = collect <| from [|1, 2, 3|]
-  assert array::length arr == 3
+  assert length arr == 3
   assert is 1 in arr
   assert is 2 in arr
   assert is 3 in arr
 
   assert collect <| from "hello" == ['h', 'e', 'l', 'l', 'o']
+
+  assert collect <| from 0bb10101 == [true, false, true, false, true]
 }
 
 func of val = do() {
@@ -73,7 +83,7 @@ func chunks n it = do() {
   with it!() {
     when 'next(item) then {
       chunk = [..chunk, item]
-      if array::length chunk == n {
+      if length chunk == n {
         yield 'next(chunk)
         chunk = []
       }
@@ -239,7 +249,7 @@ test "iterator count" {
   assert count <| range 1 5 == 5
 }
 
-func any predicate it = 
+func any predicate it =
   with { it!(); false } {
     when 'next(val) then {
       if predicate val {
@@ -255,7 +265,7 @@ test "iterator any" {
   assert any ((==) 1) <| forever 1
 }
 
-func all predicate it = 
+func all predicate it =
   with { it!(); true } {
     when 'next(val) then {
       if !(predicate val) {
@@ -286,7 +296,7 @@ test "iterator enumerate" {
   assert collect <| enumerate <| range 3 5 == [0:3, 1:4, 2:5]
 }
 
-func find p it = 
+func find p it =
   with { it!(); yield 'mia } {
     when 'next(v) then {
       if p v {

@@ -106,8 +106,6 @@ func swap_endianness 0bb = 0bb
 func swap_endianness bits and typeof 'bits =
   concat (swap_endianness <| bits <<~ 8) (core::slice 0 8 bits)
 
-import "trilogy:debug" use dbg
-
 test "bits swap_endianness" {
   assert swap_endianness 0bxdeadbeef == 0bxefbeadde
   assert swap_endianness 0bxefbeadde == 0bxdeadbeef
@@ -135,7 +133,6 @@ func to_hex bits and typeof 'bits =
     case n then yield 'bits(n)
   },
   return "${to_hex <| bits ~>> 4}${last}"
-
 
 test "bits to_hex" {
   assert to_hex 0bxdeadbeef == "DEADBEEF"
