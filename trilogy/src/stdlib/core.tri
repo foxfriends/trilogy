@@ -218,7 +218,8 @@ export push
 slot pop = c::pop
 export pop
 
-slot delete_member = c::delete_member
+func delete_member v rec and typeof 'record = c::delete_member v rec
+func delete_member v set and typeof 'set = c::delete_member v set
 export delete_member
 
 slot append = c::append
