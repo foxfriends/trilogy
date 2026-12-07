@@ -225,7 +225,8 @@ export delete_member
 slot append = c::append
 export append
 
-func contains_key key arr = c::contains_key!(arr, key)
+func contains_key key set and typeof 'set = c::contains_key!(set, key)
+func contains_key key rec and typeof 'record = c::contains_key!(rec, key)
 export contains_key
 
 func slice i fin (bits and typeof 'bits) =

@@ -134,14 +134,14 @@ func sep_by_1 sep parser = do() {
 }
 
 ## Parses `parser` followed by `follow`, returning only the result of `parser`.
-func followed_by follow parser = do() {
+func followed_by follow parser = atomic do() {
   let result = apply parser
   apply follow
   return result
 }
 
 ## Parses `prefix` followed by `parser`, returning only the result of `parser`.
-func prefixed_by prefix parser = do() {
+func prefixed_by prefix parser = atomic do() {
   apply prefix
   return apply parser
 }
