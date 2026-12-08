@@ -1,7 +1,7 @@
 import "trilogy:core" as core
 import "trilogy:array" as array
 
-export is_empty, chars, join, length, slice, drop, take, skip, starts_with, replace, replace_all, chomp, trim, trim_start, trim_end, trim_start_satisfies, trim_end_satisfies, trim_satisfies, collect, split
+export is_empty, chars, join, length, slice, drop, take, skip, starts_with, replace, replace_all, chomp, trim, trim_start, trim_end, trim_start_satisfies, trim_end_satisfies, trim_satisfies, collect, split, reverse
 
 func is_empty "" = true
 func is_empty _ = false
@@ -215,4 +215,11 @@ test "string collect" {
     yield 'next(3)
   }
   assert collect mixed_iter == "true 3"
+}
+
+func reverse s = chars s |> array::reverse |> join ""
+
+test "string reverse" {
+  assert reverse "hello" == "olleh"
+  assert reverse "" == ""
 }
