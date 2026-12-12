@@ -165,14 +165,15 @@ static bool sub_digit(digit_t* out, digit_t lhs, digit_t rhs, bool borrow) {
 static size_t
 bigint_sub_into(digit_t* out, const bigint* lhs, const bigint* rhs) {
     bool borrow = false;
-    for (size_t i = 0; i < rhs->length; ++i) {
+    size_t i;
+    for (i = 0; i < rhs->length; ++i) {
         borrow = sub_digit(
             &out[i], lhs->contents.digits[i], digit_at(rhs, i), borrow
         );
     }
-    if (borrow) {
-        sub_digit(
-            &out[rhs->length], lhs->contents.digits[rhs->length], 0, borrow
+    for (; i < lhs->length; ++i) {
+        borrow = sub_digit(
+            &out[i], lhs->contents.digits[i], 0, borrow
         );
     }
     for (size_t i = lhs->length; i > 0; --i) {
@@ -202,7 +203,7 @@ bool bigint_sub(bigint* lhs, const bigint* rhs) {
     if (bigint_cmp(lhs, rhs) == -1) {
         digit_t* out = malloc_safe(rhs->length * sizeof(digit_t));
         size_t length = bigint_sub_into(out, rhs, lhs);
-        if (lhs->length) free(lhs->contents.digits);
+        if (lhs->capacity) free(lhs->contents.digits);
         lhs->capacity = rhs->length;
         lhs->length = length;
         lhs->contents.digits = out;

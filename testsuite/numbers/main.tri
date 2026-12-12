@@ -29,6 +29,9 @@ proc main!() {
   assert "big sub" as 4294967299 - 2 == 4294967297
   assert "sub to small" as 4294967297 - 2 == 4294967295
   assert "big sub big to big" as 18446744065119617025 - 4294967295 == 18446744060824649730
+  assert 79727920 - 5540920726 == -5461192806
+  assert -1355670272 - 5540920726 == -6896590998
+
 
   assert "neg sub neg" as -3 - -1 == -2
   assert "neg sub neg cross" as -3 - -5 == 2
