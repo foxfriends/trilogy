@@ -7,8 +7,6 @@ proc shortest_path_length!(from, goal) {
   let pq = heap (fn a b. a.'right <= b.'right)
 
   let best = {| from => 0 |}
-  let front = []
-
   let front = [from:0]
   while !(contains_key goal best) {
     let from_pos:score = pq::pop!(front)
